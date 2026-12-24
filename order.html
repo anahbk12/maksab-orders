@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <title>اطلب الآن — مَكسَب ستور</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M18 40l10-12 8 8 12-16' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 48px;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(5, 150, 105, 0.22);
+    }
+    .hero h1 { font-size: 1.4rem; font-weight: 800; }
+    .hero p { font-size: 0.9rem; opacity: 0.92; margin-top: 2px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .products {
+      display: grid;
+      gap: 9px;
+    }
+    .prod-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--surface);
+    }
+    .prod-opt:hover { border-color: #cbd5e1; }
+    .prod-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .prod-name { font-weight: 700; font-size: 0.95rem; }
+    .prod-price { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .qty-ctrl button {
+      width: 38px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .qty-ctrl button:hover { background: #e2e8f0; }
+    .qty-ctrl span {
+      min-width: 38px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field input, .field select, .field textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    .summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .sum-row.total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 0;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .btn-wa {
+      width: 100%;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      transition: background 0.15s;
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-wa svg { width: 22px; height: 22px; }
+    .btn-outline {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+    .setup-card {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .setup-card p { font-size: 0.84rem; color: #78350f; margin-bottom: 10px; }
+    .link-box {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      margin-top: 10px;
+      color: var(--text);
+    }
+    .success-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      margin: 0 auto 10px;
+    }
+    .preview-msg {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      text-align: right;
+      font-size: 0.86rem;
+      margin: 12px 0;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .footer-note a { color: var(--primary-dark); text-decoration: none; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1 id="storeTitle">مَكسَب ستور</h1>
+      <p>اطلب في أقل من دقيقة — الدفع عند الاستلام 🚚</p>
+    </div>
+
+    <!-- Owner Link Setup (only visible when ?wa= is NOT provided) -->
+    <div class="card setup-card" id="ownerSetupCard">
+      <h2>⚙️ لصاحب المتجر: اصنع رابط واتسابك</h2>
+      <p>اكتب رقم واتسابك هنا عشان يتعملك رابط جاهز تبعته لأصحابك أو عملائك — أول ما يطلبوا الأوردر هيوصلك فوراً على موبايلك:</p>
+      <label class="field">
+        <span>رقم واتسابك (مثال: 01012345678)</span>
+        <input type="tel" id="ownerWaInput" placeholder="01012345678" />
+      </label>
+      <label class="field">
+        <span>اسم متجرك</span>
+        <input type="text" id="ownerStoreInput" placeholder="مَكسَب ستور" />
+      </label>
+      <button type="button" class="btn-outline" id="makeLinkBtn">توليد ونسخ الرابط الخاص بيا 📋</button>
+      <div class="link-box" id="generatedLinkBox" hidden></div>
+    </div>
+
+    <!-- Order Form -->
+    <form id="orderForm">
+      <div class="card">
+        <h2><span class="step-badge">1</span> اختر المنتج</h2>
+        <div class="products" id="productsList"></div>
+        <div class="qty-row">
+          <strong>الكمية</strong>
+          <div class="qty-ctrl">
+            <button type="button" id="qtyMinus" aria-label="تقليل">−</button>
+            <span id="qtyVal">1</span>
+            <button type="button" id="qtyPlus" aria-label="زيادة">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step-badge">2</span> بيانات التوصيل</h2>
+        <label class="field">
+          <span>اسمك بالكامل *</span>
+          <input type="text" id="custName" required placeholder="مثال: أحمد محمود" />
+        </label>
+        <label class="field">
+          <span>رقم موبايلك *</span>
+          <input type="tel" id="custPhone" required placeholder="01012345678" />
+        </label>
+        <label class="field">
+          <span>المحافظة *</span>
+          <select id="custCity" required>
+            <option value="">— اختر المحافظة —</option>
+            <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+            <option>الدقهلية</option><option>الشرقية</option><option>الغربية</option>
+            <option>المنوفية</option><option>القليوبية</option><option>البحيرة</option>
+            <option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+            <option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option>
+            <option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+            <option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option>
+            <option>البحر الأحمر</option><option>مطروح</option><option>أخرى</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>العنوان بالتفصيل *</span>
+          <input type="text" id="custAddress" required placeholder="المنطقة، الشارع، رقم العمارة، علامة مميزة" />
+        </label>
+        <label class="field">
+          <span>ملاحظات / المقاس أو اللون (اختياري)</span>
+          <textarea id="custNotes" rows="2" placeholder="مثال: مقاس L لون أسود — التوصيل بعد 5 مساءً"></textarea>
+        </label>
+
+        <div class="summary" id="orderSummary"></div>
+
+        <button type="submit" class="btn-wa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          <span>إرسال الأوردر على واتساب</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Screen -->
+    <div class="card" id="successCard" hidden>
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2 style="justify-content:center">أوردرك جاهز للإرسال!</h2>
+        <p style="font-size:0.88rem;color:var(--muted)">لو واتساب ما فتحش تلقائي، اضغط الزرار الأخضر بالأسفل لإرسال التفاصيل لصاحب المتجر:</p>
+        <div class="preview-msg" id="msgPreview"></div>
+        <a id="reopenWaLink" class="btn-wa" href="#" target="_blank" rel="noopener" style="text-decoration:none">فتح واتساب وإرسال الأوردر</a>
+        <button type="button" class="btn-outline" id="copyMsgBtn">نسخ نص الأوردر</button>
+        <button type="button" class="btn-outline" id="newOrderBtn">عمل أوردر جديد</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      مدعوم بواسطة <a href="./">مَكسَب — إدارة الأوردرات والأرباح</a>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const PRODUCTS = [
+        { id: 'p1', name: 'هودي أوفر سايز ميلتون', price: 550 },
+        { id: 'p2', name: 'شنطة كروس جلد طبيعي',  price: 420 },
+        { id: 'p3', name: 'طقم سويت شيرت شتوي',   price: 680 },
+        { id: 'p4', name: 'كاب كاجوال مطرز',      price: 190 },
+      ];
+      const SHIPPING = 60;
+      const CURRENCY = 'ج.م';
+
+      const params = new URLSearchParams(window.location.search);
+      let storeWa = normalizePhone(params.get('wa') || '');
+      let storeName = (params.get('store') || 'مَكسَب ستور').trim();
+
+      let selected = PRODUCTS[0];
+      let qty = 1;
+
+      const $ = (id) => document.getElementById(id);
+
+      function normalizePhone(phone) {
+        const d = String(phone || '').replace(/\D/g, '');
+        if (!d) return '';
+        if (d.startsWith('01') && d.length === 11) return '2' + d;
+        if (d.startsWith('00')) return d.slice(2);
+        if (d.startsWith('05') && d.length === 10) return '966' + d.slice(1);
+        return d;
+      }
+
+      function initHeader() {
+        $('storeTitle').textContent = storeName;
+        document.title = `اطلب الآن — ${storeName}`;
+        if (storeWa) {
+          $('ownerSetupCard').hidden = true;
+        }
+      }
+
+      function renderProducts() {
+        $('productsList').innerHTML = PRODUCTS.map((p) => `
+          <div class="prod-opt ${p.id === selected.id ? 'selected' : ''}" data-pid="${p.id}">
+            <span class="prod-name">${p.name}</span>
+            <span class="prod-price">${p.price} ${CURRENCY}</span>
+          </div>
+        `).join('');
+        renderSummary();
+      }
+
+      function renderSummary() {
+        const sub = selected.price * qty;
+        const total = sub + SHIPPING;
+        $('qtyVal').textContent = qty;
+        $('orderSummary').innerHTML = `
+          <div class="sum-row"><span>${selected.name} × ${qty}</span><span>${sub} ${CURRENCY}</span></div>
+          <div class="sum-row"><span>مصاريف الشحن</span><span>${SHIPPING} ${CURRENCY}</span></div>
+          <div class="sum-row total"><span>الإجمالي عند الاستلام</span><span>${total} ${CURRENCY}</span></div>
+        `;
+      }
+
+      $('productsList').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-pid]');
+        if (!card) return;
+        const found = PRODUCTS.find((p) => p.id === card.dataset.pid);
+        if (found) {
+          selected = found;
+          renderProducts();
+        }
+      });
+
+      $('qtyMinus').addEventListener('click', () => { if (qty > 1) { qty--; renderSummary(); } });
+      $('qtyPlus').addEventListener('click', () => { qty++; renderSummary(); });
+
+      $('makeLinkBtn').addEventListener('click', async () => {
+        const wa = normalizePhone($('ownerWaInput').value);
+        const st = $('ownerStoreInput').value.trim() || 'مَكسَب ستور';
+        if (wa.length < 10) {
+          alert('من فضلك اكتب رقم واتساب صحيح (مثال: 01012345678)');
+          return;
+        }
+        const url = `${location.origin}${location.pathname}?wa=${encodeURIComponent(wa)}&store=${encodeURIComponent(st)}`;
+        storeWa = wa;
+        storeName = st;
+        $('storeTitle').textContent = storeName;
+        const box = $('generatedLinkBox');
+        box.textContent = url;
+        box.hidden = false;
+        try {
+          await navigator.clipboard.writeText(url);
+          $('makeLinkBtn').textContent = 'تم نسخ الرابط! ابعته لصاحبك على واتساب ✅';
+        } catch (_) {
+          $('makeLinkBtn').textContent = 'الرابط جاهز بالأسفل — انسخه وابعته لصاحبك';
+        }
+      });
+
+      let lastMsg = '';
+      $('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!storeWa) {
+          const typed = normalizePhone($('ownerWaInput').value);
+          if (typed.length >= 10) {
+            storeWa = typed;
+          } else {
+            alert('من فضلك اكتب رقم واتساب صاحب المتجر فوق الأول عشان الأوردر يتبعت عليه.');
+            $('ownerWaInput').focus();
+            return;
+          }
+        }
+        const orderNum = Math.floor(1000 + Math.random() * 9000);
+        const sub = selected.price * qty;
+        const total = sub + SHIPPING;
+        const name = $('custName').value.trim();
+        const phone = $('custPhone').value.trim();
+        const city = $('custCity').value.trim();
+        const address = $('custAddress').value.trim();
+        const notes = $('custNotes').value.trim();
+
+        const lines = [
+          `🛒 *أوردر جديد رقم #${orderNum}*`,
+          `المتجر: ${storeName}`,
+          '',
+          `👤 الاسم: ${name}`,
+          `📱 الموبايل: ${phone}`,
+          `📍 المحافظة: ${city}`,
+          `🏠 العنوان: ${address}`,
+          notes ? `📝 ملاحظات: ${notes}` : null,
+          '',
+          `📦 المنتج: ${selected.name}`,
+          `🔢 الكمية: ${qty}`,
+          `💰 سعر المنتج: ${sub} ${CURRENCY}`,
+          `🚚 الشحن: ${SHIPPING} ${CURRENCY}`,
+          `✅ *الإجمالي عند الاستلام: ${total} ${CURRENCY}*`,
+        ].filter((l) => l !== null);
+
+        lastMsg = lines.join('\n');
+        const waUrl = `https://wa.me/${storeWa}?text=${encodeURIComponent(lastMsg)}`;
+
+        $('msgPreview').textContent = lastMsg;
+        $('reopenWaLink').href = waUrl;
+        $('orderForm').hidden = true;
+        $('ownerSetupCard').hidden = true;
+        $('successCard').hidden = false;
+
+        window.open(waUrl, '_blank', 'noopener');
+      });
+
+      $('copyMsgBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastMsg);
+          $('copyMsgBtn').textContent = 'تم النسخ ✅';
+        } catch (_) {
+          alert('حدد النص وانسخه يدوياً');
+        }
+      });
+
+      $('newOrderBtn').addEventListener('click', () => {
+        $('successCard').hidden = true;
+        $('orderForm').hidden = false;
+        $('orderForm').reset();
+        qty = 1;
+        renderSummary();
+      });
+
+      initHeader();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
