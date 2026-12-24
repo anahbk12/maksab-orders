@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <title>مَكسَب — إدارة الأوردرات وصافي الربح</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M18 40l10-12 8 8 12-16' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='20' r='3.5' fill='%23a7f3d0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"></path>
+            <path d="M17 7h4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" id="sidebarStoreName">مَكسَب</div>
+          <div class="brand-sub">إدارة الأوردرات والأرباح</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="nav-item" data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span>الأوردرات</span>
+          <span class="nav-badge" id="navNewOrdersCount">0</span>
+        </button>
+        <button class="nav-item" data-view="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>المنتجات</span>
+        </button>
+        <button class="nav-item" data-view="expenses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          <span>المصاريف والإعلانات</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>الإعدادات والنسخ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="sidebarNewOrderBtn">
+          <span>+ أوردر جديد</span>
+        </button>
+        <p class="storage-hint">بياناتك محفوظة على جهازك بأمان</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+          <p class="page-subtitle" id="pageSubtitle">ملخص المبيعات وصافي الربح الحقيقي</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="periodFilter" class="select-compact" aria-label="الفترة الزمنية">
+            <option value="all">كل الفترات</option>
+            <option value="today">اليوم</option>
+            <option value="7d">آخر 7 أيام</option>
+            <option value="30d" selected>آخر 30 يوم</option>
+          </select>
+          <button class="btn btn-primary" id="topNewOrderBtn">
+            <span>+ أوردر جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo Banner -->
+      <div class="demo-banner" id="demoBanner" hidden>
+        <span>أنت تتصفح <strong>بيانات تجريبية</strong> للتجربة فقط — تقدر تضيف أوردراتك فوراً أو تمسح البيانات التجريبية وتبدأ من الصفر.</span>
+        <button class="btn btn-ghost btn-sm" id="clearDemoBtn">مسح البيانات التجريبية</button>
+      </div>
+
+      <!-- VIEW: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">توزيع حالات الأوردرات</h2>
+              <button class="link-btn" data-go-view="orders">عرض الكل</button>
+            </div>
+            <div id="statusBreakdown" class="status-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">تحليل صافي الربح</h2>
+            </div>
+            <div id="profitBreakdown" class="profit-breakdown"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">أحدث الأوردرات</h2>
+            <button class="link-btn" data-go-view="orders">إدارة الأوردرات ←</button>
+          </div>
+          <div id="recentOrdersContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: ORDERS -->
+      <section class="view" id="view-orders">
+        <div class="card toolbar-card">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="orderSearch" placeholder="ابحث باسم العميل، الموبايل، المحافظة، أو المنتج..." />
+            </div>
+            <button class="btn btn-outline" id="exportOrdersBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تصدير Excel</span>
+            </button>
+          </div>
+          <div class="filter-chips" id="statusFilterChips"></div>
+        </div>
+
+        <div class="card">
+          <div id="ordersListContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: PRODUCTS -->
+      <section class="view" id="view-products">
+        <div class="card toolbar-card">
+          <div class="toolbar-row between">
+            <div>
+              <h2 class="card-title">كتالوج المنتجات</h2>
+              <p class="muted-sm">أضف منتجاتك مرة واحدة لتعبئة السعر والتكلفة تلقائياً عند تسجيل أي أوردر.</p>
+            </div>
+            <button class="btn btn-primary" id="newProductBtn">+ منتج جديد</button>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+
+      <!-- VIEW: EXPENSES -->
+      <section class="view" id="view-expenses">
+        <div class="card toolbar-card">
+          <div class="toolbar-row between">
+            <div>
+              <h2 class="card-title">المصاريف والإعلانات</h2>
+              <p class="muted-sm">تُخصم تلقائياً من أرباحك لحساب صافي المكسب الحقيقي.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-outline" id="exportExpensesBtn">تصدير Excel</button>
+              <button class="btn btn-primary" id="newExpenseBtn">+ تسجيل مصروف</button>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-grid small" id="expensesSummary"></div>
+        <div class="card">
+          <div id="expensesListContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <h2 class="card-title mb-md">إعدادات المتجر</h2>
+            <form id="settingsForm" class="form-stack">
+              <label class="field">
+                <span>اسم المتجر / الصفحة</span>
+                <input type="text" id="settingStoreName" required placeholder="مثال: مَكسَب ستور" />
+              </label>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>العملة</span>
+                  <select id="settingCurrency">
+                    <option value="ج.م">جنيه مصري (ج.م)</option>
+                    <option value="ر.س">ريال سعودي (ر.س)</option>
+                    <option value="د.إ">درهم إماراتي (د.إ)</option>
+                    <option value="د.ك">دينار كويتي (د.ك)</option>
+                    <option value="د.أ">دينار أردني (د.أ)</option>
+                    <option value="ر.ق">ريال قطري (ر.ق)</option>
+                    <option value="$">دولار ($)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>مصاريف الشحن الافتراضية (للعميل)</span>
+                  <input type="number" id="settingDefaultShipping" min="0" step="1" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>تكلفة شركة الشحن الافتراضية</span>
+                  <input type="number" id="settingDefaultCourierCost" min="0" step="1" />
+                </label>
+                <label class="field checkbox-field">
+                  <input type="checkbox" id="settingReturnPaidByStore" />
+                  <span>المتجر يتحمل شحن المرتجع</span>
+                </label>
+              </div>
+              <label class="field">
+                <span>قالب رسالة تأكيد الواتساب</span>
+                <textarea id="settingWaTemplate" rows="5"></textarea>
+                <small class="field-hint">المتغيرات المتاحة: {العميل} ، {رقم_الأوردر} ، {المنتج} ، {الكمية} ، {الإجمالي} ، {العنوان} ، {المتجر}</small>
+              </label>
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title mb-md">النسخ الاحتياطي ونقل البيانات</h2>
+            <p class="muted-sm mb-md">كل بياناتك محفوظة داخل المتصفح على جهازك. خُد نسخة احتياطية بانتظام عشان تضمن عدم ضياعها أو تنقلها لموبايل/كمبيوتر تاني.</p>
+            <div class="form-stack">
+              <button class="btn btn-outline btn-block" id="backupJsonBtn">تحميل نسخة احتياطية (JSON)</button>
+              <label class="btn btn-outline btn-block file-btn">
+                استعادة نسخة احتياطية (JSON)
+                <input type="file" id="restoreJsonInput" accept="application/json" hidden />
+              </label>
+              <hr class="divider" />
+              <button class="btn btn-danger-outline btn-block" id="resetAllDataBtn">مسح كل البيانات والبدء من جديد</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav" aria-label="تنقل الموبايل">
+    <button class="bnav-item active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="bnav-item" data-view="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>الأوردرات</span>
+    </button>
+    <button class="bnav-item" data-view="products">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      <span>المنتجات</span>
+    </button>
+    <button class="bnav-item" data-view="expenses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      <span>المصاريف</span>
+    </button>
+    <button class="bnav-item" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4"/></svg>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ORDER -->
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">إضافة أوردر جديد</h3>
+        <button class="icon-btn" data-close-modal="orderModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="orderForm" class="modal-body form-stack">
+        <input type="hidden" id="orderId" />
+        <div class="form-row-2">
+          <label class="field">
+            <span>اسم العميل *</span>
+            <input type="text" id="orderCustomer" required placeholder="مثال: أحمد محمد" />
+          </label>
+          <label class="field">
+            <span>رقم الموبايل *</span>
+            <input type="tel" id="orderPhone" required placeholder="01012345678" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>المحافظة / المدينة *</span>
+            <input type="text" id="orderCity" list="govList" required placeholder="القاهرة" />
+            <datalist id="govList">
+              <option value="القاهرة"/><option value="الجيزة"/><option value="الإسكندرية"/>
+              <option value="الدقهلية"/><option value="الشرقية"/><option value="الغربية"/>
+              <option value="المنوفية"/><option value="القليوبية"/><option value="البحيرة"/>
+              <option value="الإسماعيلية"/><option value="بورسعيد"/><option value="السويس"/>
+              <option value="طنطا"/><option value="المنصورة"/><option value="أسيوط"/>
+              <option value="سوهاج"/><option value="المنيا"/><option value="الأقصر"/><option value="أسوان"/>
+              <option value="الرياض"/><option value="جدة"/><option value="دبي"/><option value="عمان"/>
+            </datalist>
+          </label>
+          <label class="field">
+            <span>حالة الأوردر</span>
+            <select id="orderStatus">
+              <option value="new">جديد</option>
+              <option value="preparing">قيد التجهيز</option>
+              <option value="shipped">تم الشحن</option>
+              <option value="delivered">تم التسليم</option>
+              <option value="returned">مرتجع</option>
+              <option value="cancelled">ملغي</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>العنوان بالتفصيل</span>
+          <input type="text" id="orderAddress" placeholder="الشارع، رقم العمارة، علامة مميزة" />
+        </label>
+
+        <div class="form-divider-label">تفاصيل المنتج والتسعير</div>
+
+        <label class="field">
+          <span>اختيار سريع من الكتالوج (اختياري)</span>
+          <select id="orderProductSelect">
+            <option value="">— أدخل يدوياً أو اختر منتجاً —</option>
+          </select>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>اسم المنتج / الأوردر *</span>
+            <input type="text" id="orderProduct" required placeholder="مثال: هودي أسود مقاس L" />
+          </label>
+          <label class="field">
+            <span>الكمية *</span>
+            <input type="number" id="orderQty" min="1" value="1" required />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>سعر البيع للقطعة *</span>
+            <input type="number" id="orderPrice" min="0" step="0.5" required placeholder="450" />
+          </label>
+          <label class="field">
+            <span>تكلفة القطعة عليك</span>
+            <input type="number" id="orderCost" min="0" step="0.5" value="0" placeholder="250" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>شحن على العميل</span>
+            <input type="number" id="orderShippingCharged" min="0" step="1" value="0" />
+          </label>
+          <label class="field">
+            <span>تكلفة شركة الشحن عليك</span>
+            <input type="number" id="orderShippingCost" min="0" step="1" value="0" />
+          </label>
+        </div>
+
+        <div class="live-calc" id="orderLiveCalc"></div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>تاريخ الأوردر</span>
+            <input type="date" id="orderDate" required />
+          </label>
+          <label class="field">
+            <span>ملاحظات</span>
+            <input type="text" id="orderNotes" placeholder="مثال: التوصيل بعد 5 مساءً" />
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="orderModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ الأوردر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="productModalTitle">منتج جديد</h3>
+        <button class="icon-btn" data-close-modal="productModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="productForm" class="modal-body form-stack">
+        <input type="hidden" id="productId" />
+        <label class="field">
+          <span>اسم المنتج *</span>
+          <input type="text" id="productName" required placeholder="مثال: تيشيرت أوفر سايز" />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>سعر البيع *</span>
+            <input type="number" id="productPrice" min="0" step="0.5" required />
+          </label>
+          <label class="field">
+            <span>التكلفة عليك *</span>
+            <input type="number" id="productCost" min="0" step="0.5" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>الكمية المتاحة بالمخزن</span>
+          <input type="number" id="productStock" min="0" value="10" />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="productModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPENSE -->
+  <div class="modal-backdrop" id="expenseModal" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="expenseModalTitle">تسجيل مصروف</h3>
+        <button class="icon-btn" data-close-modal="expenseModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="expenseForm" class="modal-body form-stack">
+        <input type="hidden" id="expenseId" />
+        <label class="field">
+          <span>الوصف *</span>
+          <input type="text" id="expenseTitle" required placeholder="مثال: حملة إعلانات فيسبوك" />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>التصنيف</span>
+            <select id="expenseCategory">
+              <option value="ads">إعلانات ممولة</option>
+              <option value="packaging">تغليف وشنط</option>
+              <option value="shipping">فروق شحن ومرتجعات</option>
+              <option value="salaries">رواتب / مودريتور</option>
+              <option value="other">مصاريف أخرى</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>المبلغ *</span>
+            <input type="number" id="expenseAmount" min="0.5" step="0.5" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>التاريخ *</span>
+          <input type="date" id="expenseDate" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="expenseModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ المصروف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Invoice Area -->
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
