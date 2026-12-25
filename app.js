@@ -720,6 +720,98 @@
     toast('تم تصدير المصاريف لملف Excel');
   }
 
+  function exportProductsCSV() {
+    const header = ['اسم المنتج', 'سعر البيع', 'التكلفة', 'الكمية'];
+    const rows = state.products.map((p) =>
+      [p.name, p.price, p.cost, p.stock].map(csvCell).join(',')
+    );
+    downloadFile(`products-${daysAgoISO(0)}.csv`, '\uFEFF' + [header.map(csvCell).join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+    toast('تم تصدير المنتجات لملف Excel');
+  }
+
+  function downloadProductsTemplate() {
+    const header = ['اسم المنتج', 'سعر البيع', 'التكلفة', 'الكمية'];
+    const samples = [
+      ['تيشيرت أوفر سايز أسود', 350, 190, 25],
+      ['بنطلون جينز وايد ليج', 620, 380, 15],
+    ];
+    const csv = '\uFEFF' + [header.map(csvCell).join(','), ...samples.map((r) => r.map(csvCell).join(','))].join('\n');
+    downloadFile('products-template.csv', csv, 'text/csv;charset=utf-8;');
+    toast('تم تحميل نموذج Excel — املاه وارفع الملف في «استيراد Excel»');
+  }
+
+  function parseCsvLine(line, delim) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else { inQuotes = !inQuotes; }
+      } else if (ch === delim && !inQuotes) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function parseNum(v) {
+    const western = String(v ?? '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[^\d.-]/g, '');
+    const n = Number(western);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function handleImportProducts(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const raw = String(reader.result || '').replace(/^\uFEFF/, '');
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return toast('الملف فاضي — جرب نموذج Excel الجاهز');
+
+      const first = lines[0];
+      const delim = (first.split(';').length > first.split(',').length) ? ';' : ',';
+      let startIdx = 0;
+      if (/اسم|منتج|name|product|سعر|price/i.test(first)) startIdx = 1;
+
+      let added = 0;
+      let updated = 0;
+      for (let i = startIdx; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i], delim);
+        const name = (cols[0] || '').trim();
+        if (!name) continue;
+        const price = parseNum(cols[1]);
+        const cost = parseNum(cols[2]);
+        const stock = Math.max(0, Math.round(parseNum(cols[3])));
+        const existing = state.products.find((p) => p.name.trim().toLowerCase() === name.toLowerCase());
+        if (existing) {
+          existing.price = price || existing.price;
+          existing.cost = cost;
+          existing.stock = stock;
+          updated++;
+        } else {
+          state.products.push({ id: uid(), name, price, cost, stock });
+          added++;
+        }
+      }
+
+      if (!added && !updated) {
+        toast('لم يتم العثور على منتجات صالحة — تأكد من ترتيب الأعمدة (الاسم، السعر، التكلفة، الكمية)');
+        return;
+      }
+      saveState();
+      renderProducts();
+      toast(`تم استيراد ${added} منتج جديد${updated ? ` وتحديث ${updated}` : ''} من Excel بنجاح 🎉`);
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
   // Event Wiring
   document.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('[data-view]');
@@ -829,6 +921,13 @@
   $('sidebarNewOrderBtn').addEventListener('click', () => openOrderModal());
   $('topNewOrderBtn').addEventListener('click', () => openOrderModal());
   $('newProductBtn').addEventListener('click', () => openProductModal());
+  $('downloadProductsTemplateBtn').addEventListener('click', downloadProductsTemplate);
+  $('exportProductsBtn').addEventListener('click', exportProductsCSV);
+  $('importProductsInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (file) handleImportProducts(file);
+    e.target.value = '';
+  });
   $('newExpenseBtn').addEventListener('click', () => openExpenseModal());
   $('exportOrdersBtn').addEventListener('click', exportOrdersCSV);
   $('exportExpensesBtn').addEventListener('click', exportExpensesCSV);
