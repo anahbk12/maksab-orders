@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>مَكسَب — لوحة الإدارة والاشتراكات</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 40l10-12 8 8 12-16' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --dark: #0f172a;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --radius: 16px;
+      --shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.15rem; }
+    .brand-badge {
+      background: #10b981;
+      color: #052e16;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .top-link {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .top-link:hover { background: rgba(255,255,255,0.18); }
+
+    .container { max-width: 1160px; margin: 18px auto 0; padding: 0 16px; }
+
+    .notice {
+      background: var(--info-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.accent {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-color: transparent;
+    }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .kpi.accent .kpi-label, .kpi.accent .kpi-sub { color: rgba(255,255,255,0.88); }
+    .kpi-val { font-size: 1.7rem; font-weight: 900; margin: 4px 0 2px; line-height: 1.2; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+    .search {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      min-width: 220px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search:focus { border-color: var(--primary); background: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 720px; }
+    th {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 12px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .st-pending  { background: var(--warning-soft); color: var(--warning); border: 1px solid #fde68a; }
+    .st-active   { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #a7f3d0; }
+    .st-paused   { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .st-rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+
+    .acts { display: flex; gap: 5px; flex-wrap: wrap; }
+    .sub-txt { font-size: 0.78rem; color: var(--muted); }
+
+    .empty { text-align: center; padding: 34px 12px; color: var(--muted); }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .backdrop[hidden] { display: none; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(15,23,42,0.22);
+    }
+    .modal h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; font-size: 0.86rem; font-weight: 700; }
+    .field input, .field select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.22s;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>👑 مَكسَب</span>
+        <span class="brand-badge">لوحة الإدارة الخاصة بك</span>
+      </div>
+      <div class="top-links">
+        <a class="top-link" href="./landing.html">صفحة الموقع</a>
+        <a class="top-link" href="./order.html">صفحة الطلب</a>
+        <a class="top-link" href="./index.html">لوحة التاجر</a>
+        <a class="top-link" href="https://docs.google.com/spreadsheets/d/1sxaMNJ-1EKJjBDu48ryZyC5hm0vrYIOuRKJLumTAv1M/edit" target="_blank" rel="noopener">📄 جدول Google Sheets</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>
+        <strong>وضع تجربة المراجعة والتفعيل:</strong> هنا بتراجع طلبات الاشتراك اللي توصلك على تيليجرام والجدول، وتدوس <strong>«موافقة وتفعيل ✓»</strong> فيحسب دخلك الشهري ويجهّزلك رسالة واتساب التفعيل تبعتها لصاحبك فوراً!
+      </span>
+      <button class="btn btn-outline btn-sm" id="clearDemoBtn">مسح التجريبي والبدء نظيف</button>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="chips" id="filterChips"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="search" id="searchInput" class="search" placeholder="ابحث باسم المتجر أو الموبايل..." />
+          <button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Excel</button>
+          <button class="btn btn-primary btn-sm" id="addSubBtn">+ تسجيل طلب اشتراك جديد</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="tableContainer"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;font-weight:900;margin-bottom:8px">🧪 خطوات التيست الكامل مع صاحبك (دقيقتين):</h3>
+      <ol style="padding-right:20px;font-size:0.9rem;color:var(--muted);display:flex;flex-direction:column;gap:6px">
+        <li>ابعت لصاحبك رابط الموقع: <strong>https://anahbk12.github.io/maksab-orders/landing.html</strong> واطلب منه يملى نموذج <strong>«احجز نسختك الآن»</strong>.</li>
+        <li>في نفس الثانية هيوصلك طلب اشتراكه على <strong>تيليجرام</strong> ويتحفظ في <strong>جدول Google Sheets</strong>.</li>
+        <li>افتح هنا واضغط <strong>«+ تسجيل طلب اشتراك جديد»</strong> (لحد ما نربطها بقاعدة بيانات حقيقية أوتوماتيك في المرحلة الجاية).</li>
+        <li>جرّب تضغط <strong>«موافقة وتفعيل ✓»</strong> ← شوف دخلك الشهري زاد فوراً ← واضغط <strong>«💬 إرسال التفعيل واتساب»</strong> عشان تبعت لصاحبك رسالة التفعيل والروابط بتاعته!</li>
+      </ol>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="backdrop" id="subModal" hidden>
+    <div class="modal">
+      <h3>
+        <span id="modalTitle">تسجيل طلب اشتراك جديد</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">×</button>
+      </h3>
+      <form id="subForm">
+        <input type="hidden" id="subId" />
+        <label class="field">
+          <span>اسم التاجر / صاحبك *</span>
+          <input type="text" id="fName" required placeholder="مثال: كريم أحمد" />
+        </label>
+        <label class="field">
+          <span>رقم الواتساب *</span>
+          <input type="tel" id="fPhone" required placeholder="01012345678" />
+        </label>
+        <label class="field">
+          <span>اسم الصفحة / المتجر *</span>
+          <input type="text" id="fStore" required placeholder="مثال: أوربان ستور" />
+        </label>
+        <label class="field">
+          <span>الباقة المطلوبة</span>
+          <select id="fPlan">
+            <option value="free">التجربة المجانية (0 ج.م)</option>
+            <option value="basic" selected>الباقة الأساسية (150 ج.م / شهر)</option>
+            <option value="pro">باقة الشركات (300 ج.م / شهر)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>طريقة الدفع / ملاحظة</span>
+          <input type="text" id="fPay" placeholder="مثال: فودافون كاش / إنستاباي" />
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Activation Message Modal -->
+  <div class="backdrop" id="waModal" hidden>
+    <div class="modal">
+      <h3>
+        <span>🎉 تم تفعيل الاشتراك بنجاح!</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closeWaModalBtn">×</button>
+      </h3>
+      <p class="sub-txt" style="margin-bottom:10px">دي رسالة التفعيل والرابط الجاهزة — ابعتها لصاحبك/التاجر على واتساب دلوقتي:</p>
+      <textarea id="waTextPreview" readonly rows="8" style="width:100%;border:1px solid var(--border);border-radius:12px;padding:10px;font-family:inherit;font-size:0.86rem;background:var(--surface-2)"></textarea>
+      <div class="modal-foot" style="justify-content:space-between">
+        <button type="button" class="btn btn-outline" id="copyWaBtn">نسخ الرسالة</button>
+        <a id="openWaLink" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 إرسال على واتساب</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const KEY = 'maksab_admin_subs_v1';
+      const PLANS = {
+        free:  { label: 'مجانية (تجربة)', price: 0 },
+        basic: { label: 'أساسية',         price: 150 },
+        pro:   { label: 'شركات',          price: 300 },
+      };
+      const STATUS_LABEL = {
+        pending:  'قيد المراجعة',
+        active:   'مفعّل ✓',
+        paused:   'موقوف',
+        rejected: 'مرفوض',
+      };
+
+      const addDays = (days) => {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      };
+      const today = () => new Date().toISOString().slice(0, 10);
+      const uid = () => Math.random().toString(36).slice(2, 9);
+      const $ = (id) => document.getElementById(id);
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function normalizeWa(p) {
+        const d = String(p || '').replace(/\D/g, '');
+        if (d.startsWith('01') && d.length === 11) return '2' + d;
+        if (d.startsWith('05') && d.length === 10) return '966' + d.slice(1);
+        return d;
+      }
+
+      function seed() {
+        return {
+          subs: [
+            { id: 's1', name: 'أحمد محمود', store: 'أوربان وير', phone: '01012345678', plan: 'basic', status: 'active', payNote: 'فودافون كاش', createdAt: addDays(-12), expiresAt: addDays(18) },
+            { id: 's2', name: 'سارة علي', store: 'روزا بيوتي', phone: '01122334455', plan: 'pro', status: 'active', payNote: 'إنستاباي', createdAt: addDays(-6), expiresAt: addDays(24) },
+            { id: 's3', name: 'يوسف سامي', store: 'كوتشيات الزمالك', phone: '01233445566', plan: 'basic', status: 'pending', payNote: 'بانتظار مراجعة التحويل', createdAt: today(), expiresAt: '' },
+            { id: 's4', name: 'مريم خالد', store: 'لمسة هدايا', phone: '01544556677', plan: 'free', status: 'pending', payNote: 'طلب تجربة', createdAt: today(), expiresAt: '' },
+          ],
+        };
+      }
+
+      let state = load();
+      let filter = 'all';
+      let query = '';
+
+      function load() {
+        try {
+          const r = localStorage.getItem(KEY);
+          if (r) {
+            const p = JSON.parse(r);
+            if (Array.isArray(p.subs)) return p;
+          }
+        } catch (_) {}
+        const s = seed();
+        localStorage.setItem(KEY, JSON.stringify(s));
+        return s;
+      }
+      function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+      let tmr;
+      function toast(m) {
+        const el = $('toast');
+        el.textContent = m;
+        el.classList.add('show');
+        clearTimeout(tmr);
+        tmr = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function buildActivationMsg(s) {
+        const plan = PLANS[s.plan] || PLANS.basic;
+        const base = 'https://anahbk12.github.io/maksab-orders';
+        const storeLink = `${base}/order.html?store=${encodeURIComponent(s.store)}`;
+        return [
+          `أهلاً بحضرتك يا ${s.name} 🎉`,
+          `تم قبول وتفعيل اشتراك متجرك «${s.store}» في نظام «مَكسَب» ✅`,
+          '',
+          `• الباقة: ${plan.label} (${plan.price} ج.م/شهر)`,
+          s.expiresAt ? `• صالح حتى: ${s.expiresAt}` : '',
+          '',
+          `🔗 رابط متجرك (ابعته لعملائك):`,
+          storeLink,
+          '',
+          `📊 رابط لوحة التحكم وحساب الأرباح:`,
+          `${base}/`,
+          '',
+          `بالتوفيق في شغلك! لو احتجت أي مساعدة رد علينا هنا 💙`,
+        ].filter((x) => x !== undefined).join('\n');
+      }
+
+      function openWaModal(s) {
+        const msg = buildActivationMsg(s);
+        $('waTextPreview').value = msg;
+        $('openWaLink').href = `https://wa.me/${normalizeWa(s.phone)}?text=${encodeURIComponent(msg)}`;
+        $('waModal').hidden = false;
+      }
+
+      function render() {
+        const active = state.subs.filter((s) => s.status === 'active');
+        const pending = state.subs.filter((s) => s.status === 'pending');
+        const mrr = active.reduce((sum, s) => sum + ((PLANS[s.plan] || {}).price || 0), 0);
+        const paidCount = active.filter((s) => ((PLANS[s.plan] || {}).price || 0) > 0).length;
+
+        $('kpiGrid').innerHTML = `
+          <div class="kpi accent">
+            <div class="kpi-label">دخلك الشهري المتكرر</div>
+            <div class="kpi-val">${mrr.toLocaleString('en-US')} ج.م</div>
+            <div class="kpi-sub">من ${paidCount} متجر مدفوع</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">طلبات قيد المراجعة</div>
+            <div class="kpi-val" style="color:var(--warning)">${pending.length}</div>
+            <div class="kpi-sub">محتاجة موافقة أو رفض</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">اشتراكات مفعّلة</div>
+            <div class="kpi-val" style="color:var(--primary-dark)">${active.length}</div>
+            <div class="kpi-sub">متاجر شغالة حالياً</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">إجمالي المتاجر</div>
+            <div class="kpi-val">${state.subs.length}</div>
+            <div class="kpi-sub">كل المسجلين</div>
+          </div>
+        `;
+
+        const chips = [
+          { k: 'all', label: `الكل (${state.subs.length})` },
+          { k: 'pending', label: `قيد المراجعة (${pending.length})` },
+          { k: 'active', label: `مفعّل (${active.length})` },
+          { k: 'paused', label: `موقوف (${state.subs.filter((x) => x.status === 'paused').length})` },
+          { k: 'rejected', label: `مرفوض (${state.subs.filter((x) => x.status === 'rejected').length})` },
+        ];
+        $('filterChips').innerHTML = chips.map((c) =>
+          `<button class="chip ${filter === c.k ? 'active' : ''}" data-filter="${c.k}">${c.label}</button>`
+        ).join('');
+
+        const q = query.trim().toLowerCase();
+        const rows = state.subs
+          .filter((s) => filter === 'all' || s.status === filter)
+          .filter((s) => !q || [s.name, s.store, s.phone, s.payNote].some((v) => String(v || '').toLowerCase().includes(q)));
+
+        if (!rows.length) {
+          $('tableContainer').innerHTML = `<div class="empty"><strong>مفيش طلبات هنا</strong><br/>اضغط «+ تسجيل طلب اشتراك جديد» عشان تضيف طلب وصل على تيليجرام وتجرب توافق عليه!</div>`;
+          return;
+        }
+
+        $('tableContainer').innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>المتجر / التاجر</th>
+                <th>الموبايل</th>
+                <th>الباقة</th>
+                <th>الدفع / التاريخ</th>
+                <th>الحالة</th>
+                <th>القرار والإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((s) => {
+                const plan = PLANS[s.plan] || PLANS.basic;
+                return `
+                  <tr>
+                    <td>
+                      <strong>${esc(s.store)}</strong>
+                      <div class="sub-txt">${esc(s.name)}</div>
+                    </td>
+                    <td>${esc(s.phone)}</td>
+                    <td>
+                      <strong>${plan.label}</strong>
+                      <div class="sub-txt">${plan.price} ج.م/شهر</div>
+                    </td>
+                    <td>
+                      <div>${esc(s.payNote || '—')}</div>
+                      <div class="sub-txt">${s.expiresAt ? 'ينتهي: ' + s.expiresAt : 'طُلِب: ' + s.createdAt}</div>
+                    </td>
+                    <td><span class="pill st-${s.status}">${STATUS_LABEL[s.status]}</span></td>
+                    <td>
+                      <div class="acts">
+                        ${s.status !== 'active' ? `<button class="btn btn-primary btn-sm" data-approve="${s.id}">موافقة وتفعيل ✓</button>` : ''}
+                        ${s.status === 'active' ? `<button class="btn btn-wa btn-sm" data-wa="${s.id}">💬 رسالة التفعيل</button>` : ''}
+                        ${s.status === 'active' ? `<button class="btn btn-outline btn-sm" data-renew="${s.id}">+30 يوم</button>` : ''}
+                        ${s.status === 'active' ? `<button class="btn btn-outline btn-sm" data-pause="${s.id}">إيقاف</button>` : ''}
+                        ${s.status === 'pending' ? `<button class="btn btn-danger btn-sm" data-reject="${s.id}">رفض</button>` : ''}
+                        <button class="btn btn-outline btn-sm" data-del="${s.id}" title="حذف">🗑</button>
+                      </div>
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      document.addEventListener('click', (e) => {
+        const f = e.target.closest('[data-filter]');
+        if (f) { filter = f.dataset.filter; return render(); }
+
+        const appBtn = e.target.closest('[data-approve]');
+        if (appBtn) {
+          const s = state.subs.find((x) => x.id === appBtn.dataset.approve);
+          if (s) {
+            s.status = 'active';
+            s.expiresAt = addDays(30);
+            save();
+            render();
+            toast(`تم تفعيل «${s.store}» لمدة 30 يوم 🎉`);
+            openWaModal(s);
+          }
+          return;
+        }
+
+        const waBtn = e.target.closest('[data-wa]');
+        if (waBtn) {
+          const s = state.subs.find((x) => x.id === waBtn.dataset.wa);
+          if (s) openWaModal(s);
+          return;
+        }
+
+        const renBtn = e.target.closest('[data-renew]');
+        if (renBtn) {
+          const s = state.subs.find((x) => x.id === renBtn.dataset.renew);
+          if (s) {
+            s.expiresAt = addDays(30);
+            save();
+            render();
+            toast(`تم تجديد اشتراك «${s.store}» +30 يوم`);
+          }
+          return;
+        }
+
+        const pauseBtn = e.target.closest('[data-pause]');
+        if (pauseBtn) {
+          const s = state.subs.find((x) => x.id === pauseBtn.dataset.pause);
+          if (s) { s.status = 'paused'; save(); render(); toast('تم إيقاف الاشتراك مؤقتاً'); }
+          return;
+        }
+
+        const rejBtn = e.target.closest('[data-reject]');
+        if (rejBtn) {
+          const s = state.subs.find((x) => x.id === rejBtn.dataset.reject);
+          if (s) { s.status = 'rejected'; save(); render(); toast('تم رفض الطلب'); }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          if (confirm('حذف هذا السجل نهائياً؟')) {
+            state.subs = state.subs.filter((x) => x.id !== delBtn.dataset.del);
+            save();
+            render();
+            toast('تم الحذف');
+          }
+        }
+      });
+
+      $('searchInput').addEventListener('input', (e) => { query = e.target.value; render(); });
+      $('addSubBtn').addEventListener('click', () => {
+        $('subForm').reset();
+        $('subId').value = '';
+        $('subModal').hidden = false;
+      });
+      $('closeModalBtn').addEventListener('click', () => $('subModal').hidden = true);
+      $('cancelModalBtn').addEventListener('click', () => $('subModal').hidden = true);
+      $('closeWaModalBtn').addEventListener('click', () => $('waModal').hidden = true);
+
+      $('subForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.subs.unshift({
+          id: uid(),
+          name: $('fName').value.trim(),
+          phone: $('fPhone').value.trim(),
+          store: $('fStore').value.trim(),
+          plan: $('fPlan').value,
+          payNote: $('fPay').value.trim() || 'قيد المراجعة',
+          status: 'pending',
+          createdAt: today(),
+          expiresAt: '',
+        });
+        save();
+        $('subModal').hidden = true;
+        render();
+        toast('تم تسجيل الطلب — راجعه واضغط «موافقة وتفعيل»!');
+      });
+
+      $('copyWaBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($('waTextPreview').value);
+          toast('تم نسخ رسالة التفعيل ✅');
+        } catch (_) {}
+      });
+
+      $('clearDemoBtn').addEventListener('click', () => {
+        if (confirm('مسح التجار التجريبيين والبدء بلوحة نظيفة؟')) {
+          state = { subs: [] };
+          save();
+          render();
+          toast('اللوحة نظيفة وجاهزة لطلباتك الحقيقية');
+        }
+      });
+
+      $('exportCsvBtn').addEventListener('click', () => {
+        const hdr = ['المتجر', 'التاجر', 'الموبايل', 'الباقة', 'السعر', 'الحالة', 'الدفع', 'التاريخ', 'الانتهاء'];
+        const rows = state.subs.map((s) => {
+          const p = PLANS[s.plan] || PLANS.basic;
+          return [s.store, s.name, s.phone, p.label, p.price, STATUS_LABEL[s.status], s.payNote, s.createdAt, s.expiresAt]
+            .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
+        });
+        const blob = new Blob(['\uFEFF' + [hdr.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `maksab-subscribers-${today()}.csv`;
+        a.click();
+        toast('تم تصدير المشتركين إلى Excel');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
