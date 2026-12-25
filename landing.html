@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <title>مَكسَب — نظام إدارة الأوردرات والمتاجر الأونلاين</title>
+  <meta name="description" content="رابط متجر سريع لعملائك، إشعارات فورية على تيليجرام، حفظ تلقائي في Google Sheets، وحساب صافي ربحك الحقيقي بعد الشحن والإعلانات والمرتجعات." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M18 40l10-12 8 8 12-16' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --accent: #0f172a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --radius: 18px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 45px rgba(5, 150, 105, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #10b981);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+    }
+    .brand-icon svg { width: 20px; height: 20px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-sm { padding: 8px 16px; font-size: 0.88rem; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .btn-dark { background: var(--accent); color: #fff; }
+    .btn-dark:hover { opacity: 0.92; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 42px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.13), transparent 40%),
+        radial-gradient(circle at 12% 80%, rgba(37, 99, 235, 0.08), transparent 40%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 2.35rem;
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .trust-row span::before { content: '✓ '; color: var(--primary); font-weight: 900; }
+
+    /* Hero Phone Mockup */
+    .phone-mock {
+      background: #0f172a;
+      border-radius: 30px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .phone-screen {
+      background: #fff;
+      border-radius: 21px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .mock-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tg-notif {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .tg-notif strong { color: #1d4ed8; display: block; margin-bottom: 3px; }
+    .tg-btn {
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px;
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+    .mini-kpi {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-kpi small { display: block; opacity: 0.88; font-size: 0.74rem; }
+    .mini-kpi strong { font-size: 1.3rem; font-weight: 900; }
+    .mini-sheet {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; max-width: 650px; margin: 0 auto 32px; }
+    .sec-tag {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .sec-head h2 { font-size: 1.85rem; font-weight: 900; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Live Demos Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .demo-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .demo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: var(--primary-soft);
+    }
+    .demo-card h3 { font-size: 1.12rem; font-weight: 800; }
+    .demo-card p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .live-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Interactive Profit Calculator */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 700; }
+    .field input, .field select {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      font-size: 0.96rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    .calc-result {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .calc-result .big-num { font-size: 2.1rem; font-weight: 900; line-height: 1.15; }
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      opacity: 0.92;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255,255,255,0.3);
+    }
+
+    /* Before vs After */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cmp-card {
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cmp-card.bad { background: var(--danger-soft); border-color: #fecaca; }
+    .cmp-card.good { background: var(--primary-soft); border-color: #a7f3d0; }
+    .cmp-card h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 12px; }
+    .cmp-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.92rem; font-weight: 600; }
+    .cmp-card.bad li::before { content: '✕ '; color: var(--danger); font-weight: 900; }
+    .cmp-card.good li::before { content: '✓ '; color: var(--primary-dark); font-weight: 900; }
+
+    /* Features */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .feat-card .fi { font-size: 1.45rem; margin-bottom: 8px; }
+    .feat-card h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+    .feat-card p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+    .step-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Pricing */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price-amount { font-size: 2rem; font-weight: 900; }
+    .price-amount small { font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; flex: 1; }
+    .price-list li::before { content: '✓ '; color: var(--primary); font-weight: 900; }
+    .pay-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Lead Form */
+    .lead-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .lead-box h2 { font-size: 1.75rem; font-weight: 900; margin-bottom: 10px; }
+    .lead-box p { opacity: 0.85; font-size: 0.95rem; }
+    .lead-form {
+      background: #fff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-ok {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details.faq summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq summary::after { content: '+'; font-size: 1.3rem; color: var(--primary); }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; font-weight: 700; }
+    .footer-links a:hover { color: var(--primary-dark); }
+
+    [hidden] { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .calc-box, .lead-box { grid-template-columns: 1fr; }
+      .demos-grid, .price-grid, .steps-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.85rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .calc-inputs { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 34px; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        </span>
+        <span>مَكسَب</span>
+      </a>
+      <nav class="nav-links" aria-label="روابط الصفحة">
+        <a href="#demos">جرّب بنفسك</a>
+        <a href="#calc">حاسبة الربح</a>
+        <a href="#features">المميزات</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#faq">أسئلة شائعة</a>
+      </nav>
+      <a href="#join" class="btn btn-primary btn-sm">ابدأ تجربتك الآن</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">🚀 مخصوص للصفحات والمتاجر الأونلاين في مصر والعالم العربي</span>
+        <h1>بطّل تضيّع أوردراتك في الرسايل… واحسب <span>مكسبك الحقيقي</span> في دقيقة</h1>
+        <p class="lead">بدل الورقة والقلم ووجع دماغ الإكسيل: <strong>مَكسَب</strong> يديك رابط متجر بسيط لعملائك، يوصلك الأوردر فوراً على <strong>تيليجرام</strong> ويتسجل في <strong>جدول Google Sheets</strong>، ويحسبلك صافي ربحك بعد الشحن والإعلانات والمرتجعات.</p>
+        <div class="hero-cta">
+          <a href="./order.html" class="btn btn-primary">🛍️ جرّب طلب أوردر حقيقي الآن</a>
+          <a href="./index.html" class="btn btn-outline">📊 افتح لوحة التاجر</a>
+        </div>
+        <div class="trust-row">
+          <span>جاهز في دقيقتين</span>
+          <span>يشتغل على الموبايل والكمبيوتر</span>
+          <span>بدون تحميل تطبيقات</span>
+        </div>
+      </div>
+
+      <!-- Visual Phone Mock -->
+      <div class="phone-mock" aria-label="معاينة إشعارات الأوردرات على الموبايل">
+        <div class="phone-screen">
+          <div class="mock-bar">
+            <span>🔔 مَكسَب — إشعار فوري</span>
+            <span>الآن</span>
+          </div>
+          <div class="tg-notif">
+            <strong>🔔 أوردر جديد رقم #1048</strong>
+            👤 العميل: أحمد كريم<br />
+            📱 الموبايل: 01012345678<br />
+            📍 القاهرة — مدينة نصر<br />
+            📦 هودي أوفر سايز ميلتون (×1)<br />
+            ✅ الإجمالي عند الاستلام: <b>610 ج.م</b>
+            <span class="tg-btn">💬 فتح واتساب العميل بضغطة</span>
+          </div>
+          <div class="mini-kpi">
+            <div>
+              <small>صافي ربحك هذا الشهر</small>
+              <strong>8,450 ج.م</strong>
+            </div>
+            <span style="font-size:1.7rem">📈</span>
+          </div>
+          <div class="mini-sheet">
+            <span>📄 جدول Google Sheets</span>
+            <span style="color:var(--primary-dark)">تم الحفظ تلقائياً ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INTERACTIVE DEMOS -->
+  <section id="demos">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">تجارب حقيقية لايف</span>
+        <h2>ما تسمعش كلام… جرّب كل حاجة بنفسك دلوقتي!</h2>
+        <p>كل زر هنا بيفتحلك نسخة شغالة فعلياً عشان تشوف التجربة الكاملة من أول العميل لحد ما الفلوس تدخل جيبك.</p>
+      </div>
+
+      <div class="demos-grid">
+        <div class="demo-card">
+          <div class="demo-icon">🛍️</div>
+          <span class="live-dot">تجربة لايف 100%</span>
+          <h3>1. صفحة الطلب للعملاء</h3>
+          <p>افتح المتجر وجرّب تطلب أوردر كأنك عميل: اختار منتج، املى العنوان، ودوس «تأكيد الأوردر الآن» — هيوصل إشعار فوري على تيليجرام ويتسجل في الجدول!</p>
+          <a href="./order.html" class="btn btn-primary btn-sm">افتح صفحة الطلب ←</a>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-icon">📊</div>
+          <span class="live-dot">بيانات جاهزة للتجربة</span>
+          <h3>2. لوحة إدارة التاجر</h3>
+          <p>جرّب تغيّر حالة أوردر من «جديد» لـ «تم التسليم» أو «مرتجع»، ضيف مصاريف إعلانات، واطبع بوليصة شحن وصدّر Excel عربي بضغطة واحدة.</p>
+          <a href="./index.html" class="btn btn-dark btn-sm">افتح لوحة التاجر ←</a>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-icon">⚡</div>
+          <span class="live-dot">ربط تلقائي بالجدول</span>
+          <h3>3. إشعار تيليجرام + Google Sheets</h3>
+          <p>من غير ما العميل يفتح واتساب عنده — كل أوردر بيتحفظ في جدول منظم عندك ويبعتلك رسالة على موبايلك فيها زر «فتح واتساب العميل».</p>
+          <a href="#join" class="btn btn-outline btn-sm">احجز نسختك الخاصة ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PROFIT CALCULATOR -->
+  <section id="calc" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">أداة تفاعلية مجانية</span>
+        <h2>احسب صافي مكسبك الشهري الحقيقي</h2>
+        <p>معظم أصحاب الصفحات بيحسبوا المبيعات وينسوا المرتجعات والإعلانات — جرّب أرقامك هنا:</p>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-inputs">
+          <label class="field">
+            <span>عدد الأوردرات في الشهر</span>
+            <input type="number" id="cOrders" value="120" min="1" />
+          </label>
+          <label class="field">
+            <span>مكسب القطعة (البيع − التكلفة)</span>
+            <input type="number" id="cMargin" value="180" min="0" />
+          </label>
+          <label class="field">
+            <span>مصاريف الإعلانات شهرياً (ج.م)</span>
+            <input type="number" id="cAds" value="4500" min="0" />
+          </label>
+          <label class="field">
+            <span>نسبة المرتجعات المتوقعة (%)</span>
+            <input type="number" id="cReturnPct" value="12" min="0" max="90" />
+          </label>
+          <label class="field" style="grid-column: 1 / -1;">
+            <span>تكلفة شحن المرتجع الواحد عليك (ج.م)</span>
+            <input type="number" id="cRetShip" value="55" min="0" />
+          </label>
+        </div>
+
+        <div class="calc-result">
+          <span style="font-size:0.86rem;font-weight:700;opacity:0.9">صافي ربحك المتوقع في الشهر</span>
+          <div class="big-num" id="resNet">13,618 ج.م</div>
+          <div class="calc-line"><span>أوردرات تم تسليمها</span><strong id="resDeliv">106 أوردر</strong></div>
+          <div class="calc-line"><span>أرباح المبيعات المسلمة</span><strong id="resGross">19,080 ج.م</strong></div>
+          <div class="calc-line"><span>خسارة شحن المرتجعات</span><strong id="resRetLoss">- 770 ج.م</strong></div>
+          <div class="calc-line" style="border:none"><span>مصاريف الإعلانات</span><strong id="resAds">- 4,500 ج.م</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">ببساطة تامة</span>
+        <h2>إزاي مَكسَب بيشتغل في 3 خطوات؟</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>شارك رابط متجرك</h3>
+          <p>حط رابط متجرك في بايو إنستجرام أو تيك توك أو ابعته في رسايل فيسبوك لعملائك.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>الطلب يوصلك في ثانية</h3>
+          <p>العميل يختار المنتج ويملى بياناته ← يتحفظ في جدولك ويرن على تيليجرام فوراً.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>تابع شغلك ومكسبك</h3>
+          <p>أكّد على واتساب بضغطة، اطبع البوليصة، وتابع صافي ربحك بعد كل مصروف ومرتجع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="compare-grid">
+        <div class="cmp-card bad">
+          <h3>قبل «مَكسَب» (الشغل العشوائي)</h3>
+          <ul>
+            <li>أوردرات بتضيع وسط مئات رسايل الصفحة والتعليقات</li>
+            <li>ساعات طويلة بتكتب فيها بيانات كل عميل في كراسة أو إكسيل</li>
+            <li>مش عارف إنت كسبان فعلاً ولا بتصرف على الإعلانات وخلاص</li>
+            <li>مرتجعات بتتراكم ومحدش فاكر مين استلم ومين رفض</li>
+          </ul>
+        </div>
+        <div class="cmp-card good">
+          <h3>بعد «مَكسَب» (شغل منظم يكبّرك)</h3>
+          <ul>
+            <li>رابط متجر جاهز يجمعلك كل الأوردرات بشكل منظم من غير لخبطة</li>
+            <li>إشعار فوري على تيليجرام + حفظ تلقائي في Google Sheets</li>
+            <li>صافي مكسبك واضح لحظياً بعد الشحن والمرتجعات والإعلانات</li>
+            <li>رسالة تأكيد واتساب جاهزة وطباعة بوليصة شحن بضغطة واحدة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">كل اللي محتاجه التاجر</span>
+        <h2>مميزات عملية بتوفرلك ساعات كل يوم</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="fi">📱</div><h3>متجر سريع للموبايل</h3><p>صفحة خفيفة بتفتح فوراً من إعلانات فيسبوك وإنستجرام وتيك توك.</p></div>
+        <div class="feat-card"><div class="fi">🔔</div><h3>إشعارات تيليجرام فورية</h3><p>موبايلك يرن بتفاصيل كل أوردر جديد في نفس الثانية.</p></div>
+        <div class="feat-card"><div class="fi">📄</div><h3>حفظ Google Sheets</h3><p>نسخة منظمة من كل أوردراتك محفوظة دايماً في حسابك.</p></div>
+        <div class="feat-card"><div class="fi">💬</div><h3>واتساب بضغطة واحدة</h3><p>زرار يفتح شات العميل برسالة تأكيد الأوردر مكتوبة جاهزة.</p></div>
+        <div class="feat-card"><div class="fi">💰</div><h3>صافي الربح الحقيقي</h3><p>يحسبلك التكلفة وفرق الشحن والمرتجعات ومصاريف الإعلانات.</p></div>
+        <div class="feat-card"><div class="fi">🖨️</div><h3>طباعة بوليصة شحن</h3><p>فاتورة وبوليصة نظيفة جاهزة للطباعة أو الحفظ PDF.</p></div>
+        <div class="feat-card"><div class="fi">📦</div><h3>كتالوج منتجات ومخزون</h3><p>تسعير سريع وتتبع للكميات المتبقية عشان ما تبيعش منتج خلص.</p></div>
+        <div class="feat-card"><div class="fi">📥</div><h3>تصدير Excel عربي</h3><p>حمّل كل أوردراتك ومصاريفك في ملف Excel مظبوط بالعربي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">أسعار مناسبة للجميع</span>
+        <h2>ابدأ مجاناً وادفع بس لما تكبر</h2>
+        <p>من غير عقود ولا مصاريف خفية — تقدر تلغي أو ترقّي باقتك في أي وقت.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>التجربة المجانية</h3>
+          <div class="price-amount">0 ج.م <small>/ شهر</small></div>
+          <ul class="price-list">
+            <li>لحد 25 أوردر في الشهر</li>
+            <li>صفحة طلب جاهزة للعملاء</li>
+            <li>لوحة متابعة الأوردرات والربح</li>
+            <li>تصدير Excel عربي</li>
+          </ul>
+          <a href="#join" class="btn btn-outline" data-pick-plan="التجربة المجانية (0 ج.م)">جرّب مجاناً</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">الأكثر طلباً للتجار 🔥</span>
+          <h3>الباقة الأساسية</h3>
+          <div class="price-amount">150 ج.م <small>/ شهر</small></div>
+          <ul class="price-list">
+            <li>أوردرات غير محدودة</li>
+            <li>رابط متجر باسمك ومنتجاتك</li>
+            <li>إشعارات تيليجرام فورية تلقائية</li>
+            <li>حفظ تلقائي في Google Sheets</li>
+            <li>أسعار شحن مختلفة لكل محافظة</li>
+            <li>طباعة البوالص وتأكيد واتساب</li>
+          </ul>
+          <a href="#join" class="btn btn-primary" data-pick-plan="الباقة الأساسية (150 ج.م/شهر)">اشترك في الأساسية</a>
+        </div>
+
+        <div class="price-card">
+          <h3>باقة الشركات</h3>
+          <div class="price-amount">300 ج.م <small>/ شهر</small></div>
+          <ul class="price-list">
+            <li>كل مميزات الباقة الأساسية</li>
+            <li>دخول أكتر من موظف / مودريتور</li>
+            <li>تقارير أرباح ومرتجعات متقدمة</li>
+            <li>تجهيز مخصص وإعداد كامل للمتجر</li>
+            <li>دعم فني أولوية على واتساب</li>
+          </ul>
+          <a href="#join" class="btn btn-dark" data-pick-plan="باقة الشركات (300 ج.م/شهر)">اطلب باقة الشركات</a>
+        </div>
+      </div>
+
+      <p class="pay-note">طرق الدفع المتاحة: <strong>فودافون كاش</strong> • <strong>إنستاباي (InstaPay)</strong></p>
+    </div>
+  </section>
+
+  <!-- LEAD / SUBSCRIPTION FORM -->
+  <section id="join">
+    <div class="container">
+      <div class="lead-box">
+        <div>
+          <h2>عايز نجهزلك نظام متجرك الخاص النهارده؟</h2>
+          <p>سيب اسمك ورقم واتسابك واسم صفحتك — هيوصلنا طلبك فوراً على تيليجرام وهنكلمك نجهزلك حسابك في نفس اليوم!</p>
+          <p style="margin-top:12px; font-size:0.86rem; opacity:0.75">✓ عرض الإطلاق: أول 10 متاجر يحصلون على مساعدة مجانية في إضافة منتجاتهم وإعداد البوت.</p>
+        </div>
+
+        <div class="lead-form">
+          <form id="leadForm" style="display:flex;flex-direction:column;gap:11px">
+            <label class="field">
+              <span>اسمك *</span>
+              <input type="text" id="lName" required placeholder="مثال: كريم أحمد" />
+            </label>
+            <label class="field">
+              <span>رقم الواتساب *</span>
+              <input type="tel" id="lPhone" required placeholder="01012345678" />
+            </label>
+            <label class="field">
+              <span>اسم الصفحة / المتجر *</span>
+              <input type="text" id="lStore" required placeholder="مثال: أوربان ستور للملابس" />
+            </label>
+            <label class="field">
+              <span>الباقة المناسبة ليك</span>
+              <select id="lPlan">
+                <option value="التجربة المجانية (0 ج.م)">التجربة المجانية (0 ج.م)</option>
+                <option value="الباقة الأساسية (150 ج.م/شهر)" selected>الباقة الأساسية (150 ج.م/شهر)</option>
+                <option value="باقة الشركات (300 ج.م/شهر)">باقة الشركات (300 ج.م/شهر)</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary" id="leadSubmitBtn">احجز نسختك الآن 🚀</button>
+          </form>
+          <div id="leadSuccess" class="lead-ok" hidden>
+            🎉 تم استلام طلبك بنجاح!<br />
+            وصلنا إشعار فوري وهنتواصل معاك على واتساب في أقرب وقت لتجهيز متجرك.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top: 10px;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">عندك سؤال؟</span>
+        <h2>الأسئلة الشائعة</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>هل محتاج خبرة في البرمجة عشان أستخدمه؟</summary>
+          <p>لأ خالص! كل حاجة باللغة العربية وبسيطة جداً زي واتساب وفيسبوك — ولو اشتركت في الباقة الأساسية أو الشركات بنجهزهولك بالكامل.</p>
+        </details>
+        <details class="faq">
+          <summary>هل بيشتغل من الموبايل ولا لازم كمبيوتر؟</summary>
+          <p>بيشتغل ممتاز من الموبايل والتابلت والكمبيوتر من غير ما تنزل أي تطبيق — بيفتح من المتصفح فوراً.</p>
+        </details>
+        <details class="faq">
+          <summary>العميل بتاعي لازم يحمّل تطبيق أو يعمل حساب عشان يطلب؟</summary>
+          <p>لأ! بيدخل رابط متجرك، يختار المنتج ويكتب عنوانه ويدوس «تأكيد» — الموضوع بياخد أقل من دقيقة.</p>
+        </details>
+        <details class="faq">
+          <summary>إزاي بدفع الاشتراك؟</summary>
+          <p>بكل سهولة عن طريق تحويل فودافون كاش أو إنستاباي، وبيتفعل حسابك فوراً.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>مَكسَب</strong> — نظام إدارة الأوردرات وصافي الربح للتجار في مصر والعالم العربي</div>
+      <div class="footer-links">
+        <a href="./order.html">جرّب صفحة الطلب</a>
+        <a href="./index.html">جرّب لوحة التاجر</a>
+        <a href="#pricing">الأسعار</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const TG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxttCDHakcWUN3JcrxAYG4vDmmX8aNebAixHiKiEhulTSiRQKvQYiRzsPSpldRoEU_vWw/exec';
+      const $ = (id) => document.getElementById(id);
+
+      // Interactive Profit Calculator
+      function recalc() {
+        const orders = Math.max(0, Number($('cOrders').value) || 0);
+        const margin = Math.max(0, Number($('cMargin').value) || 0);
+        const ads = Math.max(0, Number($('cAds').value) || 0);
+        const retPct = Math.min(95, Math.max(0, Number($('cReturnPct').value) || 0));
+        const retShip = Math.max(0, Number($('cRetShip').value) || 0);
+
+        const returned = Math.round(orders * (retPct / 100));
+        const delivered = Math.max(0, orders - returned);
+        const gross = delivered * margin;
+        const retLoss = returned * retShip;
+        const net = gross - retLoss - ads;
+
+        $('resDeliv').textContent = `${delivered} أوردر (ومرتجع ${returned})`;
+        $('resGross').textContent = `${gross.toLocaleString('en-US')} ج.م`;
+        $('resRetLoss').textContent = `- ${retLoss.toLocaleString('en-US')} ج.م`;
+        $('resAds').textContent = `- ${ads.toLocaleString('en-US')} ج.م`;
+        $('resNet').textContent = `${net.toLocaleString('en-US')} ج.م`;
+      }
+      ['cOrders', 'cMargin', 'cAds', 'cReturnPct', 'cRetShip'].forEach((id) => $(id).addEventListener('input', recalc));
+      recalc();
+
+      // Plan pre-select
+      document.querySelectorAll('[data-pick-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('lPlan').value = btn.dataset.pickPlan;
+        });
+      });
+
+      // Lead Form -> sends right into user's Telegram + Google Sheet!
+      $('leadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('leadSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري الإرسال...';
+
+        const payload = {
+          orderNum: 'SUB-' + Math.floor(100 + Math.random() * 900),
+          store: 'طلب اشتراك جديد في مَكسَب',
+          name: $('lName').value.trim(),
+          phone: $('lPhone').value.trim(),
+          city: $('lStore').value.trim(),
+          address: 'تسجيل من الصفحة الرئيسية',
+          product: $('lPlan').value,
+          qty: 1,
+          sub: 0,
+          shipping: 0,
+          total: 0,
+          notes: 'عميل مهتم بالاشتراك في مَكسَب!',
+        };
+
+        try {
+          await fetch(TG_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+        } catch (_) {
+          try {
+            await fetch(TG_ENDPOINT, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload),
+            });
+          } catch (__) {}
+        }
+
+        $('leadForm').hidden = true;
+        $('leadSuccess').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
