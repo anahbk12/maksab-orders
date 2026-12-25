@@ -143,9 +143,17 @@
           <div class="toolbar-row between">
             <div>
               <h2 class="card-title">كتالوج المنتجات</h2>
-              <p class="muted-sm">أضف منتجاتك مرة واحدة لتعبئة السعر والتكلفة تلقائياً عند تسجيل أي أوردر.</p>
+              <p class="muted-sm">أضف منتجاتك يدوياً أو ارفع عشرات المنتجات دفعة واحدة من ملف Excel (CSV).</p>
             </div>
-            <button class="btn btn-primary" id="newProductBtn">+ منتج جديد</button>
+            <div class="btn-group">
+              <button class="btn btn-outline" id="downloadProductsTemplateBtn">نموذج Excel</button>
+              <label class="btn btn-outline file-btn">
+                استيراد Excel
+                <input type="file" id="importProductsInput" accept=".csv,text/csv" hidden />
+              </label>
+              <button class="btn btn-outline" id="exportProductsBtn">تصدير Excel</button>
+              <button class="btn btn-primary" id="newProductBtn">+ منتج جديد</button>
+            </div>
           </div>
         </div>
         <div class="products-grid" id="productsGrid"></div>
